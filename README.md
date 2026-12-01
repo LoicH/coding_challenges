@@ -9,6 +9,7 @@ Here are some solutions to challenges provided by various organizations
 - 2023: [Here](advent_of_code_2023)
 - 2024: [Here](advent_of_code_2024)
 - 2025: [Here](advent_of_code_2025)
+- 2026: [Here](advent_of_code_2026)
 
 ## Leet Code
 - [Here](leetcode)
