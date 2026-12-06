@@ -65,7 +65,8 @@ def part1(cnx: dict) -> int:
 input_example = read_data(raw_input_example)
 assert part1(input_example) == 6, "Error: part 1 on example"
 
-p1 = part1(read_data(aocd.data))
+input_data = read_data(aocd.data)
+p1 = part1(input_data)
 print(f"Result on puzzle input: {p1}")
 aocd.submit(p1, part="a")
 
@@ -119,14 +120,43 @@ def part2(cnx, goal=2026, coord1=(47, 30), coord2=(29, 59), coord3=(56, 35)) -> 
     dists = compute_dists(cnx)
     grid = to_grid(cnx, dists)
     print(f"{grid=}")
-    shape = max(grid.values())
+    c1 = grid[1][0] + grid[1][1] * 1j
+    c2 = grid[2][0] + grid[2][1] * 1j
+    # grid_i2, grid_j2 = grid[2]
+    # grid_di = grid_i2 - grid_i1
+    # grid_dj = grid_j2 - grid_j1
+    print(f"1->2 in the grid: {c2-c1=}")
+    true_di = coord2[0] - coord1[0]
+    true_dj = coord2[1] - coord1[1]
+    print(f"1->2 in the puzzle instructions: {(true_di, true_dj)=}")
 
-    G = np.zeros(shape=shape)
-    for n, (i, j) in grid.items():
-        G[i, j] = n
+    true_rot = None
+    mirror = False
+    for rot in (1, 1j, -1, -1j):
+        if rot * (c2 - c1) == (true_di + true_dj * 1j):
+            print(f"rotation {rot} works!")
+            true_rot = rot
+            break
+    if not true_rot:
+        # need to mirror
+        for rot in (1, 1j, -1, -1j):
+            if rot * (c2 - c1).conjugate() == (true_di + true_dj * 1j):
+                print(f"rotation {rot} works with up/down mirroring!")
+                true_rot = rot
+                mirror = True
+                break
 
-    print(G)
+    # Compute vector from #1 to goal
+    c_goal = grid[goal][0] + grid[goal][1] * 1j
+    to_goal = c_goal - c1
+    if mirror:
+        to_goal_corrected = to_goal.conjugate()
+    to_goal_corrected = to_goal_corrected * true_rot
 
+    real_c_goal = coord1[0] + coord1[1] * 1j + to_goal_corrected
+    print(f"{real_c_goal=}")
+
+    answer = f"{int(real_c_goal.real)},{int(real_c_goal.imag)}"
     return answer
 
 
