@@ -119,24 +119,14 @@ def part2(cnx, goal=2026, coord1=(47, 30), coord2=(29, 59), coord3=(56, 35)) -> 
     dists = compute_dists(cnx)
     grid = to_grid(cnx, dists)
     print(f"{grid=}")
-    c1 = grid[1][0] + grid[1][1] * 1j
-    c2 = grid[2][0] + grid[2][1] * 1j
-    # grid_i2, grid_j2 = grid[2]
-    # grid_di = grid_i2 - grid_i1
-    # grid_dj = grid_j2 - grid_j1
-    print(f"1->2 in the grid: {c2-c1=}")
-    puzzle_di = coord2[0] - coord1[0]
-    puzzle_dj = coord2[1] - coord1[1]
-    print(f"1->2 in the puzzle instructions: {(puzzle_di, puzzle_dj)=}")
-    correction = (puzzle_di + puzzle_dj * 1j) / (c2 - c1)
-    # Compute vector from #1 to goal
-    c_goal = grid[goal][0] + grid[goal][1] * 1j
-    to_goal = c_goal - c1
-    to_goal_corrected = to_goal * correction
-    real_c_goal = (coord1[0] + coord1[1] * 1j) + to_goal_corrected
-    print(f"{real_c_goal=}")
+    shape = max(grid.values())
 
-    answer = f"{int(real_c_goal.real)},{int(real_c_goal.imag)}"
+    G = np.zeros(shape=shape)
+    for n, (i, j) in grid.items():
+        G[i, j] = n
+
+    print(G)
+
     return answer
 
 
