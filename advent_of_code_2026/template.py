@@ -1,7 +1,9 @@
-from functools import reduce
 import operator
-import numpy as np
+from functools import reduce
+
 import aocd
+import numpy as np
+
 
 def read_data(txt: str):
     pass
@@ -11,7 +13,8 @@ raw_input_example = """"""
 
 
 def part1(data) -> int:
-    return 0
+    raise NotImplementedError
+
 
 input_example = read_data(raw_input_example)
 assert part1(input_example) == 0, "Error: part 1 on example"
@@ -23,7 +26,8 @@ aocd.submit(p1, part="a")
 
 
 def part2(inp):
-    return 0
+    raise NotImplementedError
+
 
 test_cases_part_2 = {
     raw_input_example: 0,
