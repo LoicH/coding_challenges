@@ -150,7 +150,10 @@ def bfs(
                 continue
 
             history.add(next_state)
-            dist = max(abs(shelter - robot) for robot, shelter in zip(next_state, goal))
+            dist = max(
+                abs(shelter.real - robot.real) + abs(shelter.imag - robot.imag)
+                for robot, shelter in zip(next_state, goal)
+            )
             todo.put(
                 PrioritizedItem(
                     priority=steps + 1 + dist,
